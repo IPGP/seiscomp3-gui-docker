@@ -1,6 +1,9 @@
 # seiscomp3-gui-docker
 SeisComP3 GUI utilities in a docker container
 
+SeisComP3 is no more supported nor maintained.
+You should consider upgrading your setup to a SeisComP later version (currently version 7). See more on https://www.seiscomp.de/ and https://www.seiscomp.de/doc/base/tutorials/upgrading.html#tutorials-upgrade-v4.
+
 ## Mac install
 
 ### XQuartz install
