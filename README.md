@@ -2,7 +2,8 @@
 SeisComP3 GUI utilities in a docker container
 
 SeisComP3 is no more supported nor maintained.
-You should consider upgrading your setup to a SeisComP later version (currently version 7). See more on https://www.seiscomp.de/ and https://www.seiscomp.de/doc/base/tutorials/upgrading.html#tutorials-upgrade-v4.
+
+**You should consider upgrading your setup to a SeisComP later version (currently version 7). See more on https://www.seiscomp.de/ and https://www.seiscomp.de/doc/base/tutorials/upgrading.html#tutorials-upgrade-v4.**
 
 ## Mac install
 
@@ -37,7 +38,7 @@ Typically, when using SeiSComP GUI, you would need :
  * a directory containing map tiles
  * directories containing travel time files for locators
 
-By default, configuration files are expected on `$HOME/seiscomp3-gui/cfg` on the host computer. They are mounted on `$HOME/.seiscomp3` in the container.
+By default, configuration files are expected on `$HOME/seiscomp3-gui/cfg` on the host computer. They are mounted on `$HOME/.seiscomp3` in the container. Your GUI license file (mandatory to run SeisComP3 GUI applications) should be placed under `$HOME/seiscomp3-gui/cfg/key` directory.
 
 By default, map tiles directory is expected on `$HOME/seiscomp3-gui/maps` on the host computer. It is mounted on `/opt/seiscomp3/share/maps` in the container.
 
