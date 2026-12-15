@@ -3,9 +3,10 @@ services:
         container_name: seiscomp3-gui
         build: seiscomp3-gui
         platform: linux/amd64 # for M1 users
-        network_mode: host
-#        ports:
-#            - "2223:22"
+# 'network_mode: host' was a relevant option for Ubuntu 24.04 instead of 'ports'
+#        network_mode: host
+        ports:
+            - "2223:22"
 
         volumes:
             - /home/sakic/SOFTWARE/SEISCOMP3/seiscomp3_cfg:/home/sysop/.seiscomp3:rw
