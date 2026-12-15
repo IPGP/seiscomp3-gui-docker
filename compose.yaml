@@ -3,13 +3,15 @@ services:
         container_name: seiscomp3-gui
         build: seiscomp3-gui
         platform: linux/amd64 # for M1 users
-# 'network_mode: host' was a relevant option for Ubuntu 24.04 instead of 'ports'
-#        network_mode: host
-        ports:
-            - "2223:22"
-
         volumes:
-            - /home/sakic/SOFTWARE/SEISCOMP3/seiscomp3_cfg:/home/sysop/.seiscomp3:rw
-            - /home/sakic/SOFTWARE/SEISCOMP3/seiscomp3_maps/maps:/opt/seiscomp3/share/maps:ro
-            - /home/sakic/SOFTWARE/SEISCOMP3/seiscomp3_nll/nll:/opt/seiscomp3/share/nll:rw
-        tty: true        
+        ### the $DIR_xxx environnement variables are defined in the companion .env file (hidden file)
+            - ${DIR_CFG}:/home/sysop/.seiscomp3:rw
+            - ${DIR_MAP}:/opt/seiscomp3/share/maps:ro
+            - ${DIR_NNL}:/opt/seiscomp3/share/nll:rw
+            - ${DIR_H71}:/opt/seiscomp3/share/hypo71:rw
+        tty: true
+        ports:
+            - "2223:22"  
+        ### NB: 'network_mode: host' was a relevant option for Ubuntu 24.04 instead of 'ports'
+        # network_mode: host
+      
