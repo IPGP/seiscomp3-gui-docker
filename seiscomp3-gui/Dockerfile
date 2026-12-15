@@ -24,6 +24,10 @@ ENV LIBGL_ALWAYS_INDIRECT=1
 
 WORKDIR $WORK_DIR
 
+## Switch to Debian Archive for Bullseye (EOL)
+RUN sed -i 's|deb.debian.org|archive.debian.org|g' /etc/apt/sources.list && \
+    sed -i 's|security.debian.org|archive.debian.org/debian-security|g' /etc/apt/sources.list 
+
 ## System upgrade and packages install
 
 RUN apt-get update \
