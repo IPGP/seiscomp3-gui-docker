@@ -4,7 +4,7 @@ services:
         build: seiscomp3-gui
         platform: linux/amd64 # for M1 users
         volumes:
-        ### the $DIR_xxx environnement variables are defined in the companion .env file (hidden file)
+        ### the $DIR_xxx environement variables are defined in the companion .env file (hidden file)
             - ${DIR_CFG}:/home/sysop/.seiscomp3:rw
             - ${DIR_MAP}:/opt/seiscomp3/share/maps:ro
             - ${DIR_NNL}:/opt/seiscomp3/share/nll:rw
