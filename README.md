@@ -28,9 +28,7 @@ Start Docker Desktop (Applications folder) : it will start the docker daemon.
 
 ## Building and running Docker container
 
-### Build image and create container
-
-#### Update configuration
+### Configuration overview
 The file `compose.yaml` contains instructions to mount host
 directories on the container.
 Typically, when using SeiSComP GUI, you would need :
@@ -48,19 +46,28 @@ By default, Hypo71PC configuration files and velocity models are expected to be 
 
 You can update the host path for each volume or comment the unused ones in the `compose.yaml` file, section `volumes`.
 
+### Update configuration in practice
+`compose.yaml` uses 4 environnement variables: `CFG_PATH`, `MAPS_PATH`, `NLL_PATH`, and `HYP071_PATH`, which describe the volume mount points on the host computer. 
+
+These environment variables are defined in the _`.env`_ file (be carful, it is an hidden file). You can edit this file to change the host paths for each volume or comment the unused ones.
+
+Alternatively, you can hardcode the host paths directly in the `compose.yaml` file, section `volumes`, instead of using environment variables.
+
+### Build image and create container
+
 #### Create image and container
 
 ```bash
 docker compose create
 ```
 
-### Run the container
+#### Run the container
 
 ```bash
 docker compose start
 ```
 
-### Stop the container
+#### Stop the container
 
 ```bash
 docker compose stop
